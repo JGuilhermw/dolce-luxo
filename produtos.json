@@ -1,0 +1,362 @@
+{
+ "bot01": {
+  "ativo": true,
+  "cor": "#3b2a24",
+  "custo": 96,
+  "estoque": 5,
+  "familia": "Chipre",
+  "familiaDet": "Chipre Amadeirado",
+  "foto": "1a4bfbe2c973a0881eb2f901deb51eaa",
+  "id": "bot01",
+  "marca": "O Boticário",
+  "minimo": 2,
+  "ml": 100,
+  "nome": "Portinari Absoluto",
+  "notas": {
+   "corpo": "Gerânio, frésia, sândalo, cedro Atlas",
+   "fundo": "Patchouli, styrax, guaiaco, tonka, âmbar, musk",
+   "topo": "Grapefruit, pimenta rosa, cardamomo, zimbro"
+  },
+  "preco": 174.9
+ },
+ "bot02": {
+  "ativo": true,
+  "cor": "#a8485e",
+  "custo": 77,
+  "estoque": 8,
+  "familia": "Floral",
+  "familiaDet": "Floral Frutal",
+  "foto": "7545ddcf01062c6a1e49204a4eaf155b",
+  "id": "bot02",
+  "marca": "O Boticário",
+  "minimo": 2,
+  "ml": 75,
+  "nome": "Floratta Red Blossom",
+  "notas": {
+   "corpo": "Flor de laranjeira, gardênia, violeta",
+   "fundo": "Âmbar, musk, sândalo, cashmeran",
+   "topo": "Bergamota, pera, maçã, frutas vermelhas"
+  },
+  "preco": 139.9
+ },
+ "bot03": {
+  "ativo": true,
+  "cor": "#d8c3b0",
+  "custo": 126,
+  "estoque": 3,
+  "familia": "Floral",
+  "familiaDet": "Floral",
+  "foto": "d50dbeadc29eb14bc8a965c6a53b4ba2",
+  "id": "bot03",
+  "marca": "O Boticário",
+  "minimo": 2,
+  "ml": 75,
+  "nome": "Lily L'eau de Blanche",
+  "notas": {
+   "corpo": "Frésia, tuberosa da Guatemala, jasmim",
+   "fundo": "Musgo cristal, cedro, baunilha, madeira ambarada, white musk",
+   "topo": "Mandarina, pimenta rosa, bergamota"
+  },
+  "preco": 229.9
+ },
+ "bot04": {
+  "ativo": true,
+  "cor": "#5a1a22",
+  "custo": 110,
+  "estoque": 7,
+  "familia": "Amadeirado",
+  "familiaDet": "Amadeirado",
+  "foto": "68eaa3144df18241dad64b1ca7175960",
+  "id": "bot04",
+  "marca": "O Boticário",
+  "minimo": 2,
+  "ml": 100,
+  "nome": "Malbec Colônia",
+  "notas": {
+   "corpo": "Cedro da Virgínia, patchouli, headspace de Malbec",
+   "fundo": "Musk, musgo, âmbar, benjoim",
+   "topo": "Lima-da-pérsia, cassis, folhas de violeta, bergamota, limão, mandarina, cardamomo, pimenta, folhas de cedro, olíbano"
+  },
+  "preco": 199.9
+ },
+ "bot05": {
+  "ativo": true,
+  "cor": "#2f4a5a",
+  "custo": 99,
+  "estoque": 4,
+  "familia": "Amadeirado",
+  "familiaDet": "Amadeirado Aquático",
+  "foto": "39b9d94511777214b73da0095ebacb37",
+  "id": "bot05",
+  "marca": "O Boticário",
+  "minimo": 2,
+  "ml": 100,
+  "nome": "Clash",
+  "notas": {
+   "corpo": "Sálvia, lavanda, gerânio, blend aromático",
+   "fundo": "Vetiver, cedro, musgo, patchouli, âmbar, cipreste, cumarina, cashmeran",
+   "topo": "Pimenta timur, aldeídos metálicos, notas marinhas, carambola"
+  },
+  "preco": 179.9
+ },
+ "bot06": {
+  "ativo": true,
+  "cor": "#3a0f18",
+  "custo": 131,
+  "estoque": 2,
+  "familia": "Amadeirado",
+  "familiaDet": "Amadeirado Oriental",
+  "foto": "4ce22e1d9aac8fa0476041b392f60827",
+  "id": "bot06",
+  "marca": "O Boticário",
+  "minimo": 2,
+  "ml": 90,
+  "nome": "Malbec Eau de Parfum",
+  "notas": {
+   "corpo": "Sálvia, elemi, cipreste",
+   "fundo": "Patchouli, couro, cedro, infusão de baunilha",
+   "topo": "Cardamomo, pimenta-do-reino, bergamota"
+  },
+  "preco": 237.9
+ },
+ "bot07": {
+  "ativo": true,
+  "cor": "#c2455a",
+  "custo": 91,
+  "estoque": 10,
+  "familia": "Frutal",
+  "familiaDet": "Frutal Amadeirado",
+  "foto": "8a100010204c125a1b963cff340d0b27",
+  "id": "bot07",
+  "marca": "O Boticário",
+  "minimo": 3,
+  "ml": 90,
+  "nome": "Egeo Melancia",
+  "notas": {
+   "corpo": "Rosa, flores brancas, manjericão",
+   "fundo": "Praliné, cedro",
+   "topo": "Melancia, pêssego, melão cantaloupe"
+  },
+  "preco": 164.9
+ },
+ "bot08": {
+  "ativo": true,
+  "cor": "#d98a3a",
+  "custo": 71,
+  "estoque": 6,
+  "familia": "Frutal",
+  "familiaDet": "Frutal Gourmand",
+  "foto": "79fd2658dca11fd75c62bc40bcb2d0d1",
+  "id": "bot08",
+  "marca": "O Boticário",
+  "minimo": 3,
+  "ml": 90,
+  "nome": "Egeo Juicy Mood",
+  "notas": {
+   "corpo": "Maçã verde, muguet",
+   "fundo": "Baunilha, conhaque, leite morno",
+   "topo": "Acorde juicy, pêssego, laranja sanguínea"
+  },
+  "preco": 129.9
+ },
+ "bot09": {
+  "ativo": true,
+  "cor": "#6a4a2a",
+  "custo": 187,
+  "estoque": 3,
+  "familia": "Amadeirado",
+  "familiaDet": "Amadeirado Especiado",
+  "foto": "39494a0962301d5ea98010388f509a97",
+  "id": "bot09",
+  "marca": "O Boticário",
+  "minimo": 1,
+  "ml": 100,
+  "nome": "The Blend Eau de Parfum",
+  "notas": {
+   "corpo": "Íris, tuberosa, notas resinosas, sândalo, vetiver, blend de especiarias (cravo, canela, pimenta, noz-moscada)",
+   "fundo": "Âmbar, guaiaco, musgo, oud, benjoim, fava tonka",
+   "topo": "Bergamota, rum, açafrão, lavanda, grapefruit"
+  },
+  "preco": 339.9
+ },
+ "bot10": {
+  "ativo": true,
+  "cor": "#1f3340",
+  "custo": 192,
+  "estoque": 4,
+  "familia": "Amadeirado",
+  "familiaDet": "Amadeirado Especiado Fresco",
+  "foto": "8dab8ad4706b1c418f34bdb6e59ad7e7",
+  "id": "bot10",
+  "marca": "O Boticário",
+  "minimo": 1,
+  "ml": 95,
+  "nome": "Zaad Eau de Parfum",
+  "notas": {
+   "corpo": "Cedro, cravo, noz-moscada, orquídea Golden Chain, patchouli",
+   "fundo": "Âmbar, musgo de carvalho, musk, sândalo",
+   "topo": "Bergamota da Itália, coentro, sementes de zimbro, notas verdes"
+  },
+  "preco": 349.9
+ },
+ "my38g43d5t3bb": {
+  "ativo": true,
+  "cor": "#7d2233",
+  "custo": 120,
+  "estoque": 0,
+  "familia": "Floral",
+  "familiaDet": "Floral",
+  "foto": "bffbae30327fa4eb2c0dc026df541323",
+  "id": "my38g43d5t3bb",
+  "marca": "Natura",
+  "minimo": 2,
+  "ml": 100,
+  "nome": "Una Artisan",
+  "notas": {
+   "corpo": "",
+   "fundo": "",
+   "topo": ""
+  },
+  "preco": 200
+ },
+ "nat01": {
+  "ativo": true,
+  "cor": "#1d2a4a",
+  "custo": 92,
+  "estoque": 5,
+  "familia": "Amadeirado",
+  "familiaDet": "Amadeirado Ambarado",
+  "foto": "00dfa46f78b266dd686ea465b9c3b515",
+  "id": "nat01",
+  "marca": "Natura",
+  "minimo": 2,
+  "ml": 100,
+  "nome": "Natura Homem Essence",
+  "notas": {
+   "corpo": "Pimenta-preta, violeta, cardamomo, canela, coentro",
+   "fundo": "Patchouli, âmbar, Iso E Super, guaiaco, cashmeran, cedro",
+   "topo": "Bergamota, gengibre, grapefruit, limão"
+  },
+  "preco": 167.43
+ },
+ "nat02": {
+  "ativo": true,
+  "cor": "#4a5a3a",
+  "custo": 64,
+  "estoque": 6,
+  "familia": "Aromático",
+  "familiaDet": "Aromático",
+  "foto": "a7cc74e8ad6cd9b58c2e7dea165a85d9",
+  "id": "nat02",
+  "marca": "Natura",
+  "minimo": 2,
+  "ml": 100,
+  "nome": "Kaiak Urbe",
+  "notas": {
+   "corpo": "Gerânio, manjericão, lavanda",
+   "fundo": "Âmbar, sândalo, copaíba",
+   "topo": "Menta, diidromircenol, notas verdes"
+  },
+  "preco": 116.9
+ },
+ "nat03": {
+  "ativo": true,
+  "cor": "#2a5a9a",
+  "custo": 73,
+  "estoque": 6,
+  "familia": "Aromático",
+  "familiaDet": "Aromático Aquoso",
+  "foto": "5e17c99c41d8e04162f2f19d498a71d6",
+  "id": "nat03",
+  "marca": "Natura",
+  "minimo": 2,
+  "ml": 100,
+  "nome": "Kaiak",
+  "notas": {
+   "corpo": "Madeiras transparentes, flor de laranjeira, muguet",
+   "fundo": "Musk, sândalo, agulhas de pinho",
+   "topo": "Bergamota, diidromircenol, manjericão"
+  },
+  "preco": 132.93
+ },
+ "nat04": {
+  "ativo": true,
+  "cor": "#e8b4a8",
+  "custo": 135,
+  "estoque": 3,
+  "familia": "Adocicado",
+  "familiaDet": "Adocicado",
+  "foto": "1dc577a2ca04f17691a1e7f41d45172c",
+  "id": "nat04",
+  "marca": "Natura",
+  "minimo": 1,
+  "ml": 75,
+  "nome": "Una Blush",
+  "notas": {
+   "corpo": "Flor de laranjeira, muguet, breu branco",
+   "fundo": "Baunilha, âmbar, sândalo",
+   "topo": "Bergamota, gengibre, notas cítricas"
+  },
+  "preco": 244.9
+ },
+ "nat05": {
+  "ativo": true,
+  "cor": "#2a2a2a",
+  "custo": 137,
+  "estoque": 3,
+  "familia": "Amadeirado",
+  "familiaDet": "Amadeirado",
+  "foto": "e25c99dde1195a9be31285b663695666",
+  "id": "nat05",
+  "marca": "Natura",
+  "minimo": 1,
+  "ml": 100,
+  "nome": "Natura Homem Cor.agio",
+  "notas": {
+   "corpo": "Lavandin, muguet, rosa, angélica, couro",
+   "fundo": "Cedro, cistus lábdano, cumaru, âmbar, copaíba",
+   "topo": "Bergamota, pimenta-preta, maçã, grapefruit, canela, menta, noz-moscada"
+  },
+  "preco": 249.9
+ },
+ "nat06": {
+  "ativo": true,
+  "cor": "#3a6ab0",
+  "custo": 69,
+  "estoque": 5,
+  "familia": "Amadeirado",
+  "familiaDet": "Amadeirado",
+  "foto": "f1e6ec3f1148769c09b48c1071fa4cb4",
+  "id": "nat06",
+  "marca": "Natura",
+  "minimo": 2,
+  "ml": 100,
+  "nome": "Biografia",
+  "notas": {
+   "corpo": "Cedro, lavanda, gerânio, patchouli",
+   "fundo": "Âmbar, musk, sândalo, vetiver",
+   "topo": "Basília, bergamota, lima, sálvia"
+  },
+  "preco": 125.94
+ },
+ "nat07": {
+  "ativo": true,
+  "cor": "#9a9a9a",
+  "custo": 85,
+  "estoque": 4,
+  "familia": "Aromático",
+  "familiaDet": "Aromático",
+  "foto": "eb29e03b91b081b9e43899ce76baf504",
+  "id": "nat07",
+  "marca": "Natura",
+  "minimo": 2,
+  "ml": 100,
+  "nome": "Sintonia Clássico",
+  "notas": {
+   "corpo": "Cedro, ambroxan, cyclisone, jasmim, rosa, damasco, ameixa",
+   "fundo": "Sândalo, âmbar, musk, cumaru, baunilha",
+   "topo": "Bergamota, manjericão, lavanda, coentro, artemísia, lima, tagetes, cravo, canela, noz-moscada, absinto"
+  },
+  "preco": 153.93
+ }
+}
