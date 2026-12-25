@@ -137,6 +137,11 @@ nav a{position:relative}nav a[aria-current=page]{color:#d8b56a}nav a[aria-curren
 .lux .filters{display:flex;gap:8px;flex-wrap:wrap;padding:0}
 .lux .chip{background:transparent;border:1px solid rgba(216,181,106,.3);color:var(--mu);border-radius:2px;min-height:38px;font-family:Jost,sans-serif;font-weight:400;font-size:12px;letter-spacing:.12em;text-transform:uppercase}
 .lux .chip[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#16120d}
+.shelf-tools{display:flex;flex-direction:column;align-items:center;gap:16px;margin:-8px auto 40px;max-width:920px}
+.shelf-tools .filters{justify-content:center}
+.l-shelf .l-head{text-align:center}
+.lux .l-shelf .l-head .eyebrow{margin-left:auto;margin-right:auto}
+.lux .shelf-tools .search{width:min(420px,100%)}
 .lux .search{display:block;width:min(320px,100%);min-height:40px;border:1px solid rgba(216,181,106,.25);border-radius:2px;padding:0 14px;background:#16130f;color:var(--tx);font-family:Jost,sans-serif;font-size:15px}
 .wcard{flex:0 0 clamp(220px,22vw,270px);scroll-snap-align:start;background:#f4efe7;color:#1a1612;border-radius:3px;overflow:hidden;display:flex;flex-direction:column}
 .wcard .ph{position:relative;height:260px;background:linear-gradient(#fbf8f3,#ece5da);padding:0;border-radius:0;display:block;width:100%}
@@ -271,7 +276,6 @@ nav a{position:relative}nav a[aria-current=page]{color:#d8b56a}nav a[aria-curren
   <section class="l-sec l-disc" id="colecao" data-snav="Coleção"><div class="wrap">
     <div class="l-head"><div><p class="eyebrow rv">Descubra a coleção</p><h2 class="rv" style="--d:1">Escolha a sua</h2></div>
       <div class="fctl rv" style="--d:2"><button class="arrow" id="dPrev" aria-label="Perfumes anteriores"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M15 6l-6 6 6 6"/></svg></button><button class="arrow" id="dNext" aria-label="Próximos perfumes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 6l6 6-6 6"/></svg></button></div></div>
-    <div class="l-head rv" style="--d:2;margin-bottom:24px"><div class="filters" id="famChips"></div><input class="search" id="q" type="search" placeholder="Buscar perfume" aria-label="Buscar perfume"></div>
     <div class="ctrack" id="discTrack"></div>
   </div></section>
 
@@ -287,6 +291,7 @@ nav a{position:relative}nav a[aria-current=page]{color:#d8b56a}nav a[aria-curren
 
   <section class="l-sec l-shelf" id="sShelf" data-snav="Prateleiras"><div class="wrap">
     <div class="l-head l-center" style="justify-content:center"><div><p class="eyebrow rv">Toda a vitrine</p><h2 class="rv" style="--d:1">A coleção completa</h2></div></div>
+    <div class="shelf-tools rv" style="--d:2"><input class="search" id="q" type="search" placeholder="Buscar perfume" aria-label="Buscar perfume"><div class="filters" id="famChips"></div></div>
     <div class="circles" id="vitrine"></div>
   </div></section>
 
@@ -1016,10 +1021,10 @@ const lineRO=new ResizeObserver(()=>{if(!$('v-resumo').hidden)drawLine()});lineR
 let notesSel=null,luxKey='';
 function renderLux(at){
   const em=at.filter(p=>+p.estoque>0);const byPrice=em.slice().sort((a,b)=>(+b.preco||0)-(+a.preco||0));
-  const key=at.map(p=>[p.id,p.nome,p.preco,p.foto,p.estoque,p.familiaDet,JSON.stringify(p.notas||{})].join()).join('|')+$('q').value+famSel;
+  const key=at.map(p=>[p.id,p.nome,p.preco,p.foto,p.estoque,p.familiaDet,JSON.stringify(p.notas||{})].join()).join('|')+'';
   if(key===luxKey)return;luxKey=key;
   $('cardsTrack').innerHTML=byPrice.slice(0,8).map((p,i)=>`<button class="dcard rv" style="--d:${i%5}" data-open="${esc(p.id)}" data-card="1" aria-label="Ver ${esc(p.nome)}"><div class="ph">${visual(p)}</div><h3>${esc(p.nome)}</h3><small>${esc(p.familiaDet||p.familia||'')}</small></button>`).join('')||'<p class="empty">Cadastre perfumes para ver os destaques.</p>';
-  const q=$('q').value.trim().toLowerCase();const list=at.filter(p=>(famSel==='Todas'||p.familia===famSel)&&(`${p.nome} ${p.marca}`.toLowerCase().includes(q))).sort((a,b)=>(a.nome||'').localeCompare(b.nome||''));
+  const list=at.slice().sort((a,b)=>(a.nome||'').localeCompare(b.nome||''));
   $('discTrack').innerHTML=list.map((p,i)=>{const disp=(+p.estoque||0)-reservado(p.id);const n=p.notas||{};const desc=[n.topo,n.corpo].filter(Boolean).join('. ');return `<article class="wcard rv" style="--d:${i%5}" data-card="1"><button class="ph" data-open="${esc(p.id)}" aria-label="Ver ${esc(p.nome)}">${visual(p)}</button><div class="bd"><h3>${esc(p.nome)}</h3><p>${esc(desc?desc.slice(0,90)+(desc.length>90?'…':''):(p.familiaDet||p.familia||''))}</p><div class="row"><span class="pr">${brl(p.preco)}</span>${disp<=0?'<span class="tag">Esgotado</span>':`<button class="wbtn2" data-open="${esc(p.id)}">Descobrir</button>`}</div></div></article>`}).join('')||'<p class="empty">Nenhum perfume encontrado com esse filtro.</p>';
   const withPh=byPrice.filter(p=>fotoOk(p.foto));
   const mot=withPh[1]||withPh[0]||byPrice[0];$('motionImg').innerHTML=mot?visual(mot):'';$('motionImg').dataset.id=mot?.id||'';
