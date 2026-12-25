@@ -490,6 +490,18 @@ td.num,th.num{text-align:right;white-space:nowrap}
 #v-resumo .low li{border-color:rgba(216,181,106,.12)}#v-resumo .low li b{color:#e8a08f}
 #v-resumo .lc-tip{background:rgba(10,9,8,.92);border-color:rgba(216,181,106,.3);border-radius:3px}
 #v-resumo .d-tab summary{color:var(--gold)}
+.d-stock{margin-top:20px}
+.d-stock .st-sum{font-size:13px;color:rgba(246,241,234,.7)}.d-stock .st-sum b{color:#f6f1ea;font-weight:600}
+.st-list{display:grid;gap:4px;margin-top:14px}
+.st-row{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr) 190px;align-items:center;gap:14px;padding:6px 8px;margin:0 -8px;border-radius:4px;transition:background-color 140ms ease}
+.st-row:hover{background:rgba(255,255,255,.04)}
+.st-nm{font-size:14px;color:#f6f1ea;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.st-bar{display:flex;gap:2px;height:12px}
+.st-bar i{display:block;height:100%;min-width:0}
+.st-bar i:first-child{border-radius:4px 0 0 4px}.st-bar i:last-child{border-radius:0 4px 4px 0}.st-bar i:only-child{border-radius:4px}
+.st-bar .e{background:#c49230}.st-bar .v{background:#8a8fd8}
+.st-n{font-size:13px;color:rgba(246,241,234,.7);text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}.st-n b{color:#f6f1ea;font-weight:600}
+@media(max-width:600px){.st-row{grid-template-columns:minmax(0,1fr) auto;row-gap:6px}.st-bar{grid-column:1/-1;grid-row:2}}
 @media(max-width:980px){.dash{grid-template-columns:1fr}.d-hero{grid-row:auto}}
 @media(max-width:640px){.krow{grid-template-columns:1fr 1fr}.krow>div:nth-child(3){border-left:0}.krow>div:nth-child(n+3){border-top:1px solid rgba(255,255,255,.08)}.d-hero .tt{max-width:100%}.d-img{position:relative;right:auto;bottom:auto;height:200px;max-width:100%;align-self:center;margin:8px 0}.d-imgcap{position:static;text-align:left;margin:22px 0 6px}.trow{grid-template-columns:48px minmax(0,1fr) auto}.trow .hide{display:none}.trow .th{width:48px;height:48px}.d-two{grid-template-columns:1fr}}
 </style>
@@ -517,6 +529,12 @@ td.num,th.num{text-align:right;white-space:nowrap}
   <div class="g d-table">
     <div class="d-head"><h3>Mais vendidos no mês</h3><span style="font-size:13px;color:rgba(246,241,234,.65)" id="rEst"></span></div>
     <div id="rTop"></div>
+  </div>
+  <div class="g d-stock">
+    <div class="d-head"><h3>Estoque e saídas</h3><span class="st-sum" id="rStSum"></span></div>
+    <div class="lg"><span><i style="background:#c49230"></i>Em estoque</span><span><i style="background:#8a8fd8"></i>Já vendidos</span></div>
+    <div class="st-list" id="rStock"></div>
+    <details class="d-tab"><summary>Ver em tabela</summary><table><thead><tr><th>Perfume</th><th class="num">Em estoque</th><th class="num">Vendidos</th></tr></thead><tbody id="rStTable"></tbody></table></details>
   </div>
   <div class="d-two">
     <div class="g"><h3>Repor estoque</h3><ul class="low" id="rLow" style="list-style:none;margin:0;padding:0"></ul></div>
@@ -956,7 +974,17 @@ async function delProd(id,btn){
 const ARW={up:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 19V5M6 11l6-6 6 6"/></svg>',down:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14M6 13l6 6 6-6"/></svg>'};
 const spark=(vals,w,h,color)=>{const mx=Math.max(...vals,1),n=vals.length;if(n<2)return '';const pts=vals.map((v,i)=>`${(i/(n-1)*(w-4)+2).toFixed(1)},${(h-3-v/mx*(h-6)).toFixed(1)}`).join(' ');return `<svg class="spark" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" aria-hidden="true"><polyline points="${pts}" fill="none" stroke="${color}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg>`};
 function monthKeys(){const now=new Date(),ym=today().slice(0,7),pd=new Date(now.getFullYear(),now.getMonth()-1,1),pym=`${pd.getFullYear()}-${pad(pd.getMonth()+1)}`;return{now,ym,pym,D:new Date(now.getFullYear(),now.getMonth()+1,0).getDate(),Dp:new Date(now.getFullYear(),now.getMonth(),0).getDate(),day:now.getDate()}}
+function renderStock(){
+  const sold={};vendas.forEach(v=>(v.itens||[]).forEach(i=>{sold[i.pid]=(sold[i.pid]||0)+(+i.qtd||0)}));
+  const rows=produtos.filter(p=>p.ativo!==false||sold[p.id]).map(p=>({p,e:Math.max(0,+p.estoque||0),v:sold[p.id]||0})).sort((a,b)=>(b.e+b.v)-(a.e+a.v)||(a.p.nome||'').localeCompare(b.p.nome||''));
+  const te=rows.reduce((s,r)=>s+r.e,0),tv=rows.reduce((s,r)=>s+r.v,0),mx=Math.max(1,...rows.map(r=>r.e+r.v));
+  $('rStSum').innerHTML=`<b>${te}</b> ${te===1?'frasco':'frascos'} em estoque e <b>${tv}</b> já ${tv===1?'vendido':'vendidos'}`;
+  $('rStock').innerHTML=rows.length?rows.map(({p,e,v})=>{const tip=`${p.nome}: ${e} em estoque, ${v} ${v===1?'vendido':'vendidos'}`;
+    return `<div class="st-row" title="${esc(tip)}"><span class="st-nm">${esc(p.nome)}</span><span class="st-bar" role="img" aria-label="${esc(tip)}">${e?`<i class="e" style="width:${e/mx*100}%"></i>`:''}${v?`<i class="v" style="width:${v/mx*100}%"></i>`:''}</span><span class="st-n"><b>${e}</b> em estoque, ${v} ${v===1?'vendido':'vendidos'}</span></div>`}).join(''):'<p class="d-empty">Cadastre perfumes em Produtos para ver o estoque aqui.</p>';
+  $('rStTable').innerHTML=rows.map(({p,e,v})=>`<tr><td>${esc(p.nome)}</td><td class="num">${e}</td><td class="num">${v}</td></tr>`).join('');
+}
 function renderResumo(){
+  renderStock();
   const K=monthKeys(),mv=vendas.filter(v=>(v.data||'').slice(0,7)===K.ym),pv=vendas.filter(v=>(v.data||'').slice(0,7)===K.pym);
   const agg=vs=>{const fat=vs.reduce((s,v)=>s+(+v.total||0),0);return{fat,luc:vs.reduce((s,v)=>s+lucro(v),0),q:vs.reduce((s,v)=>s+qtdV(v),0),tic:vs.length?fat/vs.length:0,n:vs.length}};
   const a=agg(mv),b=agg(pv),mes=K.now.toLocaleDateString('pt-BR',{month:'long'});
